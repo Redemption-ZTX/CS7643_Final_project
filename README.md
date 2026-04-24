@@ -11,6 +11,10 @@
 
 See [`code/README.md`](code/README.md) for install, `prepare.py`, baselines, QLoRA teacher, KD student, and evaluation.
 
+## GitHub
+
+To push this tree to a new GitHub repository, follow [`GITHUB.md`](GITHUB.md). Large data and `code/artifacts/` are gitignored.
+
 ## Report
 
 - Draft: [`report/final_report.md`](report/final_report.md)
