@@ -1,0 +1,2 @@
+/usr/local/pace-apps/lmod/lmod/init/bash: line 166: 14650 Killed                  apptainer exec --nv /usr/local/pace-apps/manual/packages/ngc-images/pytorch-25.10.sif python3 "$@"
+[2026-04-24T03:47:33.576] error: Detected 1 oom_kill event in StepId=5058240.batch. Some of the step tasks have been OOM Killed.

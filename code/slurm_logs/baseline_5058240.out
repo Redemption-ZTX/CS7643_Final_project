@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Apr-24-2026 03:15:34
+Job ID:    5058240
+User ID:   tzhao353
+Account:   ece
+Job name:  h1_baseline
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+[baseline] train=77,690  val=9,594
+[baseline] fitted 6 vectorizers
+[baseline] X_train=(77690, 600039)  X_val=(9594, 600039)
+---------------------------------------
+Begin Slurm Epilog: Apr-24-2026 03:47:33
+Job ID:        5058240
+User ID:       tzhao353
+Account:       ece
+Job name:      h1_baseline
+Resources:     cpu=24,mem=96G,node=1
+Rsrc Used:     cput=12:47:36,vmem=0,walltime=00:31:59,mem=100663308K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-010-7-1
+---------------------------------------

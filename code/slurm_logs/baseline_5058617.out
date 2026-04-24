@@ -1,0 +1,30 @@
+---------------------------------------
+Begin Slurm Prolog: Apr-24-2026 05:14:26
+Job ID:    5058617
+User ID:   tzhao353
+Account:   ece
+Job name:  h1_baseline
+Partition: ice-cpu
+QOS:       coe-ice
+---------------------------------------
+[baseline] train=77,690  val=9,594
+[baseline] fitted 6 vectorizers
+[baseline] X_train=(77690, 300039)  X_val=(9594, 300039)
+Training until validation scores don't improve for 50 rounds
+Early stopping, best iteration is:
+[99]	valid_0's binary_logloss: 0.641581
+[baseline] val log_loss=0.6416  acc=0.6260
+[baseline] artifacts written to artifacts/baseline
+=== DONE ===
+---------------------------------------
+Begin Slurm Epilog: Apr-24-2026 06:11:55
+Job ID:        5058617
+User ID:       tzhao353
+Account:       ece
+Job name:      h1_baseline
+Resources:     cpu=16,mem=180G,node=1
+Rsrc Used:     cput=15:20:00,vmem=0,walltime=00:57:30,mem=62690032K,energy_used=0
+Partition:     ice-cpu
+QOS:           coe-ice
+Nodes:         atl1-1-02-003-19-2
+---------------------------------------
