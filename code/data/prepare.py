@@ -7,7 +7,7 @@
   position bias (the "A is always first" shortcut).
 
 Usage:
-    # Read official Kaggle train.parquet from the repo's data/ folder; write splits under code/artifacts/data/
+    # Read official train.parquet from the repo's data/ folder; write splits under code/artifacts/data/
     python data/prepare.py --data_dir ../data --out_dir ./artifacts/data
 """
 from __future__ import annotations

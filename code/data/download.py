@@ -1,60 +1,72 @@
-"""Download the WSDM Cup multilingual Chatbot Arena dataset.
+"""Verify (and optionally copy) the WSDM Multilingual Chatbot Arena parquet files.
 
-Requires a Kaggle API token: place `kaggle.json` in `~/.kaggle/` (Linux/Mac) or
-`%USERPROFILE%\\.kaggle\\kaggle.json` (Windows) with chmod 600 permissions.
+The public release provides `train.parquet` and `test.parquet`. Place them in the
+project `data/` directory before running `prepare.py`, or copy from a local
+folder you already have with `--source`.
 
 Usage:
-    python data/download.py --out ./artifacts/data
+    python data/download.py --out ../data
+    python data/download.py --out ../data --source /path/to/folder_with_parquets
 """
 from __future__ import annotations
 
 import argparse
-import os
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
-
-COMPETITION = "wsdm-cup-multilingual-chatbot-arena"
-
-
-def download(out_dir: Path) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    # Prefer the Python API if available; fall back to the CLI.
-    try:
-        from kaggle.api.kaggle_api_extended import KaggleApi
-
-        api = KaggleApi()
-        api.authenticate()
-        print(f"[download] Kaggle API authenticated, pulling {COMPETITION}...")
-        api.competition_download_files(COMPETITION, path=str(out_dir), quiet=False)
-    except Exception as exc:  # pragma: no cover
-        print(f"[download] Python API failed ({exc}); falling back to CLI.")
-        subprocess.run(
-            ["kaggle", "competitions", "download", "-c", COMPETITION, "-p", str(out_dir)],
-            check=True,
-        )
-
-    # Unzip whatever we got.
-    for zf in out_dir.glob("*.zip"):
-        print(f"[download] unpacking {zf.name}")
-        shutil.unpack_archive(str(zf), str(out_dir))
-        zf.unlink()
-
-    # Sanity check.
-    for name in ("train.parquet", "test.parquet"):
-        p = out_dir / name
-        print(f"[download] {name}: {'OK' if p.exists() else 'MISSING'} ({p})")
+NAMES = ("train.parquet", "test.parquet")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="./artifacts/data", type=Path)
+    parser = argparse.ArgumentParser(
+        description="Check that official train/test parquets are present; optionally copy from --source."
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path("../data"),
+        help="Directory that should contain train.parquet and test.parquet.",
+    )
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=None,
+        help="If set, copy each parquet from this directory into --out (overwrites if present).",
+    )
     args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
 
-    download(args.out)
+    if args.source is not None:
+        src = args.source.resolve()
+        if not src.is_dir():
+            print(f"[download] --source is not a directory: {src}", file=sys.stderr)
+            return 1
+        for name in NAMES:
+            sp, dp = src / name, out / name
+            if not sp.is_file():
+                print(f"[download] missing in --source: {sp}", file=sys.stderr)
+            else:
+                shutil.copy2(sp, dp)
+                print(f"[download] copied {name} -> {out}")
+
+    all_ok = True
+    for name in NAMES:
+        p = out / name
+        ok = p.is_file()
+        if not ok:
+            all_ok = False
+        status = "OK" if ok else "MISSING"
+        print(f"[download] {name}: {status} ({p})")
+
+    if not all_ok:
+        print(
+            "\n[download] Obtain the official `train.parquet` and `test.parquet` release, "
+            "place them in the directory above, or use --source to copy from a local path.",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

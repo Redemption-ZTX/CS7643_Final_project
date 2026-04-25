@@ -26,6 +26,3 @@ safetensors>=0.4.3
 
 # Optional: efficient attention
 # xformers  (install pinned to a wheel matching the torch+cuda version)
-
-# Dataset download (Kaggle API)
-kaggle>=1.6.0

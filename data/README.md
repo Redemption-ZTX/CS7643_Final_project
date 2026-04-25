@@ -1,11 +1,16 @@
 # WSDM Cup — Multilingual Chatbot Arena (local copy)
 
-Place the **official** competition files here:
+Place the official release files here before running `code/data/prepare.py`:
 
-- `train.parquet` — from [Kaggle: wsdm-cup-multilingual-chatbot-arena](https://www.kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena)
-- `test.parquet` — same
-- `sample_submission.csv` — optional template
+- `train.parquet` — public training split (from the course or project data release)
+- `test.parquet` — held-out test split (only `id` + `prompt` + candidates for inference; labels not used in our training split)
 
-All training, baselines, and reports use this directory (or a path symlinked to these files).
+These are **not** committed to git (see root `.gitignore`).
 
-Splits and swap-augmented training data are produced by `code/data/prepare.py` into `code/artifacts/data/`; the source of truth is always `train.parquet` in this folder.
+To verify files are present (or copy from another folder on disk):
+
+```bash
+cd code
+python data/download.py --out ../data
+# optional: python data/download.py --out ../data --source /path/to/folder
+```

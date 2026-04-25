@@ -15,7 +15,7 @@ Plus: swap-augmentation, language-wise / length-wise / position-bias ablations, 
 ```
 code/
 ├── data/
-│   ├── download.py        # Pull WSDM parquet files via Kaggle API
+│   ├── download.py        # Check (or copy) official train/test parquets into data/
 │   └── prepare.py         # Load, clean, split, apply swap augmentation
 ├── baselines/
 │   └── tfidf_lgbm.py      # H1 baseline
@@ -36,13 +36,13 @@ code/
 
 ## Dataset
 
-WSDM Cup — Multilingual Chatbot Arena
-<https://www.kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena>
+**Task:** WSDM Cup — Multilingual Chatbot Arena (pairwise human preference prediction).
 
-**Source of truth:** place `train.parquet` and `test.parquet` in [`../data`](../data/) (not generated in-repo). Optionally download with Kaggle API:
+**Source of truth:** place `train.parquet` and `test.parquet` in [`../data`](../data/) (not generated in-repo). Verify or copy from a local path with:
 
 ```bash
 python data/download.py --out ../data
+# optional: python data/download.py --out ../data --source /path/to/folder
 ```
 
 Prepared splits (train/val + swap-augmentation) are **derived only** from that `train.parquet` and written to `./artifacts/data/`.
@@ -88,14 +88,15 @@ python eval/plots.py --artifacts ./artifacts --out_dir ../report/figures
 
 ## Hardware
 
-- Teacher (Gemma-2-9B + 4-bit QLoRA): 1× NVIDIA L4 / A100 40GB (or 2× T4 on Kaggle) with gradient checkpointing.
+- Teacher (Gemma-2-9B + 4-bit QLoRA): 1× NVIDIA L4 / A100 40GB (or 2× T4) with gradient checkpointing.
 - Student (Gemma-2-2B + 4-bit QLoRA): 1× T4 / L4 is enough.
 - Baseline: CPU only.
 
 Every script takes `--subset N` to run a quick smoke test on fewer samples.
 
-## Notes on Kaggle
+## Notes on hosted notebooks
 
-On Kaggle, replace `./artifacts/data` with `/kaggle/input/wsdm-cup-multilingual-chatbot-arena`.
+If your environment mounts the dataset under a read-only path, point `data_dir` / `prepare.py` inputs at that path instead of `./artifacts/data` for the raw parquets; prepared splits should still land under `./artifacts/data` on writable storage.
+
 Pre-quantized Gemma-2-9B 4-bit is at `unsloth/gemma-2-9b-it-bnb-4bit`
 and pre-quantized Gemma-2-2B 4-bit is at `unsloth/gemma-2-2b-it-bnb-4bit`.

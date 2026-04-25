@@ -201,7 +201,7 @@ Input: DataFrame D with (prompt, response_a, response_b, label)
 ### 3.4 Design justifications
 
 - *Why QLoRA and not full-FT?* Full 9B fine-tuning does not fit on our GPU
-  budget (Kaggle 2×T4, 2×16 GB). QLoRA allows us to update < 0.1 % of weights
+  budget (2×T4, 2×16 GB). QLoRA allows us to update < 0.1 % of weights
   at < 20 GB peak VRAM while retaining the pretrained multilingual knowledge.
 - *Why target only Q/K/V (not MLP)?* Ablations in prior WSDM entries showed
   that MLP adapters add parameters and wall-clock without improving log-loss on
@@ -224,15 +224,13 @@ Input: DataFrame D with (prompt, response_a, response_b, label)
 - **Reproducibility.** Seed 42 everywhere; hyperparameters frozen in
   `code/utils/config.py`; every script accepts `--subset` for smoke tests.
 - **Frameworks.** PyTorch 2.1, Transformers 4.44, PEFT 0.14, bitsandbytes 0.43.
-- **Hardware.** Teacher on 2×T4 (Kaggle) or 1×L4 40GB; student on 1×T4.
+- **Hardware.** Teacher on 2×T4 or 1×L4 40GB; student on 1×T4.
 
 ---
 
 ## 4. Data
 
-**Source.** WSDM Cup — Multilingual Chatbot Arena
-(<https://kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena>),
-derived from LMSYS Chatbot Arena pairwise votes.
+**Source.** WSDM Cup — Multilingual Chatbot Arena (public `train` / `test` parquet release), derived from LMSYS Chatbot Arena pairwise votes.
 
 **Size and schema.** 55 k train examples, 25 k test. Every row has `id`,
 `prompt`, `response_a`, `response_b`, `winner` ∈ {`model_a`, `model_b`},
@@ -470,14 +468,15 @@ a fraction of the gap — the teacher's uncertainty is genuinely informative for
 ambiguous pairs.
 
 **Limitations.**
-- We use only 1 epoch on the teacher due to 12-hour Kaggle session caps; a
-  longer schedule on an A100 would likely shave another 0.01–0.02 log-loss.
+- We use only 1 epoch on the teacher due to 12-hour wall-clock limits in our
+  initial GPU environment; a longer schedule on an A100 would likely shave
+  another 0.01–0.02 log-loss.
 - The dataset has no tie class; our predictor cannot say "about equal", which
   is a realistic outcome in preference collection.
 - Languages with < 2 % representation (Thai, Polish, Korean) get systematically
   worse log-loss and we do not up-sample them.
-- We evaluate on the 20 % held-out split, not on the hidden Kaggle LB; the
-  gap between the two can be 0.01–0.02 log-loss.
+- We evaluate on the 20 % held-out split, not on a private re-scored
+  benchmark leaderboard; the gap between the two can be 0.01–0.02 log-loss.
 
 **Future work.**
 1. **Preference-rank instead of hard-label training.** Using the pairwise
@@ -510,8 +509,7 @@ reviewing / editing every section.
 ## References
 
 - Chiang, W.-L., Zheng, L., Sheng, Y., et al. **Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference.** arXiv:2403.04132, 2024.
-- Chiang, W.-L., Frick, E., Dunlap, L., et al. **WSDM Cup — Multilingual Chatbot Arena.** Kaggle competition, 2024.
-  <https://kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena>
+- Chiang, W.-L., Frick, E., Dunlap, L., et al. **WSDM Cup — Multilingual Chatbot Arena.** 2024. (WSDM workshop challenge track; public train/test release.)
 - Dettmers, T., Pagnoni, A., Holtzman, A., Zettlemoyer, L. **QLoRA: Efficient Finetuning of Quantized LLMs.** arXiv:2305.14314, 2023.
 - Hinton, G., Vinyals, O., Dean, J. **Distilling the Knowledge in a Neural Network.** NeurIPS Deep Learning Workshop, 2015.
 - Hu, E. J., Shen, Y., Wallis, P., et al. **LoRA: Low-Rank Adaptation of Large Language Models.** ICLR, 2022.

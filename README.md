@@ -4,7 +4,7 @@
 
 ## Data (required)
 
-- Put the Kaggle WSDM competition `train.parquet` and `test.parquet` under [`data/`](data/).
+- Put the official WSDM Multilingual Chatbot Arena `train.parquet` and `test.parquet` under [`data/`](data/) (see [`data/README.md`](data/README.md)).
 - The pipeline in [`code/`](code/) reads that copy and writes prepared splits to `code/artifacts/data/`.
 
 ## Code

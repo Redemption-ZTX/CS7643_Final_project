@@ -1,4 +1,4 @@
-# --- Local / large data (get from Kaggle) ---
+# --- Local / large data ---
 data/*.parquet
 data/*.csv
 !data/README.md
@@ -21,7 +21,6 @@ venv/
 *.ipynb_checkpoints
 
 # --- Secrets ---
-.kaggle/
 .env
 *.pem
 

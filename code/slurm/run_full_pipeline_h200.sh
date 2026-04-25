@@ -80,7 +80,7 @@ else
   log "Using TRAIN_SUBSET=$N for teacher, student, and teacher soft-labels on train (set FULL_RUN=1 for all rows)."
 fi
 
-# 1) Data prep from official Kaggle parquets only
+# 1) Data prep from official train/test parquets
 log "Step 1/7: data/prepare.py"
 python3 data/prepare.py --data_dir "$DATA_DIR" --out_dir "${ART}/data"
 
